@@ -17,8 +17,8 @@ The library prioritizes:
 |===
 |Question |Summary
 
-|link:Why-not-tagged-types[Why not tagged types?]
-|Why-Generics-for-Is_Some_And%3F[Why generics for Is_Some_And?]
+|link:Why-not-tagged-types%3F[Why not tagged types?]
+|link:Why-Generics-for-Is_Some_And%3F[Why generics for Is_Some_And?]
 |===
 
 == Have a Question?
