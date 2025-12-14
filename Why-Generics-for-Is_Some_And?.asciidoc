@@ -1,5 +1,3 @@
-= Why Generics for Is_Some_And?
-
 [NOTE]
 ====
 *Question*: Why does `Is_Some_And` use a generic formal subprogram parameter instead of an access-to-subprogram (function pointer)?
