@@ -1,5 +1,3 @@
-= Why Not Tagged Types?
-
 [NOTE]
 ====
 *Question*: When I was rolling my own Option type, I had thought of using a tagged type so that I could use the more natural-looking syntax `Optional_Number.Is_Some`. But I noticed that you also didn't do it. Is there a particular reason you went that route?
