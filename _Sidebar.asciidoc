@@ -1,5 +1,0 @@
-== Functional's Wiki Navigation
-
-* [[Home]]
-* [[Questions & Answers|Link Text]]
-
