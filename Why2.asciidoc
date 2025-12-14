@@ -1,4 +1,4 @@
-= Why Generic for Is_Some_And?
+= Why Generics for Is_Some_And?
 
 [NOTE]
 ====
