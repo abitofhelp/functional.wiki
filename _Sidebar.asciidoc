@@ -1,0 +1,4 @@
+== Functional's Wiki Navigation
+
+* [[Home]]
+* [[Questions & Answers]]link:github.com[Main Repository Page]
