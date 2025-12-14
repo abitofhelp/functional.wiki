@@ -3,6 +3,7 @@ Welcome to the functional wiki!
 .Questions & Answers
 [%collapsible]
 ====
+* [[Questions & Answers|Why not use tagged types?]]
 . link:./github.com[Questions & Answers][Why not use tagged types?]
 . link:./subitem2[Why use generics for Is_Some_And?]
 ====
