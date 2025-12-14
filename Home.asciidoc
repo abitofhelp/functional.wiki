@@ -1,9 +1,54 @@
-Welcome to the functional wiki!
+= Functional Library
 
-.Questions & Answers
-[%collapsible]
-====
-* [[Questions & Answers|Why not use tagged types?]]
-. link:./github.com[Questions & Answers][Why not use tagged types?]
-. link:./subitem2[Why use generics for Is_Some_And?]
-====
+Welcome to the Functional Library documentation wiki.
+
+== Overview
+
+The Functional library provides type-safe monadic error handling for Ada 2022, including:
+
+* *Result<T, E>* - Success or error with typed error values
+* *Option<T>* - Optional values (Some or None)
+* *Either<L, R>* - Left or Right value (for alternative paths)
+* *Try* - Exception boundary conversion to Result/Option
+* *Scoped* - RAII-style resource management
+
+== Quick Links
+
+* link:Questions-and-Answers[Questions & Answers] - Common questions about the library design
+* https://github.com/abitofhelp/functional[GitHub Repository]
+* https://alire.ada.dev/crates/functional[Alire Crate]
+
+== SPARK Compatibility
+
+The core types (Result, Option, Either) are fully SPARK-compatible with `SPARK_Mode => On`.
+The Try module uses `SPARK_Mode => Off` as it handles exceptions at the boundary.
+
+== Getting Started
+
+[source,bash]
+----
+# Add to your Alire project
+alr with functional
+
+# Or clone directly
+git clone https://github.com/abitofhelp/functional.git
+----
+
+== Basic Usage
+
+[source,ada]
+----
+with Functional.Option;
+with Functional.Result;
+
+procedure Example is
+   package Int_Option is new Functional.Option (T => Integer);
+   use Int_Option;
+
+   Value : constant Option := Some (42);
+begin
+   if Is_Some (Value) then
+      Put_Line ("Got: " & Integer'Image (Int_Option.Value (Value)));
+   end if;
+end Example;
+----

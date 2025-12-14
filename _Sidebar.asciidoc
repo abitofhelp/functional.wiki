@@ -1,0 +1,13 @@
+= Navigation
+
+* link:Home[Home]
+* link:Questions-and-Answers[Questions & Answers]
+** link:Why1[Why not tagged types?]
+** link:Why2[Why generic for Is_Some_And?]
+
+'''
+
+=== External Links
+
+* https://github.com/abitofhelp/functional[GitHub Repo]
+* https://alire.ada.dev/crates/functional[Alire Crate]

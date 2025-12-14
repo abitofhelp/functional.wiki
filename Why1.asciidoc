@@ -1,0 +1,117 @@
+= Why Not Tagged Types?
+
+[NOTE]
+====
+*Question*: When I was rolling my own Option type, I had thought of using a tagged type so that I could use the more natural-looking syntax `Optional_Number.Is_Some`. But I noticed that you also didn't do it. Is there a particular reason you went that route?
+====
+
+== Answer
+
+The library uses discriminated records instead of tagged types for several important reasons:
+
+=== 1. SPARK Compatibility
+
+The primary reason is *SPARK formal verification*. The Functional library is designed to be SPARK-compatible (`SPARK_Mode => On`), and tagged types introduce complications:
+
+* Dispatching calls are harder to prove (dynamic dispatch vs static analysis)
+* Class-wide types and access-to-tagged patterns are restricted in SPARK
+* Simple discriminated records have straightforward proof semantics
+
+=== 2. Algebraic Data Types, Not Objects
+
+Option, Result, and Either are *sum types* (algebraic data types), not object hierarchies:
+
+[source,ada]
+----
+--  This is a sum type: Some(T) | None
+type Option (Has_Value : Boolean := False) is record
+   case Has_Value is
+      when True  => Value : T;
+      when False => null;
+   end case;
+end record;
+----
+
+In functional programming, these types are *closed* - you never want someone extending Option with inheritance. Tagged types suggest extensibility that's inappropriate here.
+
+=== 3. Value Semantics
+
+Option/Result should be *values*, not objects:
+
+[source,ada]
+----
+--  Copy by value - exactly what we want
+A : constant My_Option.Option := My_Option.Some (42);
+B : constant My_Option.Option := A;  -- Clean copy
+----
+
+Tagged types push toward reference semantics and access types, which complicates reasoning and SPARK proofs.
+
+=== 4. Pure/Preelaborate Categorization
+
+The library packages are marked `Pure` or `Preelaborate` for maximum portability (especially embedded systems). Tagged types with primitive operations can complicate these categorizations.
+
+=== 5. No Runtime Overhead
+
+Discriminated records have *zero hidden overhead* - just the discriminant and value. Tagged types carry a hidden tag for dispatching that's never used for these types.
+
+=== 6. The Syntax Trade-off
+
+Tagged types would enable dot notation:
+
+[source,ada]
+----
+--  Tagged (not used):
+if Optional_Number.Is_Some then ...
+
+--  Current (discriminated record):
+if Is_Some (Optional_Number) then ...
+--  or just:
+if Optional_Number.Has_Value then ...
+----
+
+However, you can access the discriminant directly:
+
+[source,ada]
+----
+if Optional_Number.Has_Value then
+   Put_Line (Optional_Number.Value'Image);
+end if;
+----
+
+== Summary
+
+[cols="1,1,1"]
+|===
+|Concern |Tagged Types |Discriminated Records
+
+|SPARK
+|Limited support
+|Full support
+
+|Semantics
+|Object/reference
+|Value/algebraic
+
+|Extensibility
+|Open (unwanted)
+|Closed (correct)
+
+|Overhead
+|Tag field
+|None
+
+|Categorization
+|Complex
+|Pure/Preelaborate OK
+
+|Syntax
+|Dot notation
+|Prefix or use clause
+|===
+
+The dot-notation convenience doesn't outweigh the SPARK compatibility, value semantics, and conceptual correctness of discriminated records for sum types.
+
+'''
+
+link:Questions-and-Answers[Back to Questions & Answers]
