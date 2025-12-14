@@ -21,7 +21,7 @@ The library prioritizes:
 * link:Questions-and-Answers[Questions & Answers] - Common questions about the library design
 |Explains why Option/Result use discriminated records instead of tagged types
 
-|link:Why2[Why generic for Is_Some_And?]
+|link:Why-Generics-for-Is_Some_And%3F[Why generic for Is_Some_And?]
 |Explains why higher-order functions use generic formal subprograms
 |===
 
