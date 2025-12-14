@@ -17,7 +17,7 @@ The library prioritizes:
 |===
 |Question |Summary
 
-|link:Why1[Why not tagged types?]
+|link:Why-not-tagged-types[Why not tagged types?]
 |Explains why Option/Result use discriminated records instead of tagged types
 
 |link:Why2[Why generic for Is_Some_And?]
