@@ -2,9 +2,8 @@
 
 * link:Home[Home]
 * link:Questions-and-Answers[Questions & Answers]
-** link:Why1[Why not tagged types?]
-** link:Why2[Why generic for Is_Some_And?]
-
+** link:Why-generic-for-Is_Some_And[Why generic for Is_Some_And?]
+** link:Why-not-tagged-types[Why not tagged types?]
 '''
 
 === External Links
